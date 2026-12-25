@@ -1,0 +1,156 @@
+{
+  "entities": {
+    "DayBackup": {
+      "title": "DayBackup",
+      "description": "Per-business-day POS backup document under users/{uid}/days/{yyyy-MM-dd}",
+      "type": "object",
+      "properties": {
+        "businessDate": { "type": "string", "description": "Business day key yyyy-MM-dd" },
+        "orders": { "type": "array", "description": "All orders (including voided) with line and variant snapshots" },
+        "expenses": { "type": "array", "description": "Expenses recorded for this business day" },
+        "dailyClose": { "type": "object", "description": "Optional daily close summary record" },
+        "orderPayments": { "type": "array", "description": "Signed payment events linked to orders of this business day" },
+        "orderEdits": { "type": "array", "description": "Order edit history entries linked to orders of this business day" },
+        "appVersion": { "type": "string" },
+        "orderCount": { "type": "integer" },
+        "omzetTotal": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessDate", "orders", "expenses", "appVersion", "orderCount", "omzetTotal", "updatedAt"]
+    },
+    "StockDayBackup": {
+      "title": "StockDayBackup",
+      "description": "Per-business-day stock movements backup document under users/{uid}/stock_days/{yyyy-MM-dd}(_pN)",
+      "type": "object",
+      "properties": {
+        "businessDate": { "type": "string", "description": "Business day key yyyy-MM-dd" },
+        "movements": { "type": "array", "description": "Stock movements recorded for this business day" },
+        "movementCount": { "type": "integer" },
+        "partIndex": { "type": "integer" },
+        "partCount": { "type": "integer" },
+        "appVersion": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessDate", "movements", "movementCount", "partIndex", "partCount", "appVersion", "updatedAt"]
+    },
+    "ConfigMain": {
+      "title": "ConfigMain",
+      "description": "Booth menu, variant groups/options, ingredients/recipes, and POS settings under users/{uid}/config/main",
+      "type": "object",
+      "properties": {
+        "schemaVersion": { "type": "integer" },
+        "boothName": { "type": "string" },
+        "cutoffHour": { "type": "integer" },
+        "stockEnabled": { "type": "boolean" },
+        "hppEnabled": { "type": "boolean" },
+        "lowStockCupThreshold": { "type": "integer" },
+        "kasEnabled": { "type": "boolean" },
+        "kasStartAtMillis": { "type": "integer" },
+        "payrollEnabled": { "type": "boolean" },
+        "payrollRounding": { "type": "string" },
+        "qrisSoundEnabled": { "type": "boolean" },
+        "qrisSoundPrefix": { "type": "string" },
+        "qrisSoundRepeatCount": { "type": "integer" },
+        "qrisSoundPackages": { "type": "array" },
+        "qrisPaymentKeywords": { "type": "array" },
+        "qrisIgnoreKeywords": { "type": "array" },
+        "qrisBalanceMarkers": { "type": "array" },
+        "qrisAutoConfirmEnabled": { "type": "boolean" },
+        "categories": { "type": "array" },
+        "menuItems": { "type": "array" },
+        "variantGroups": { "type": "array" },
+        "variantOptions": { "type": "array" },
+        "menuItemVariantGroups": { "type": "array" },
+        "ingredients": { "type": "array" },
+        "recipeLines": { "type": "array" },
+        "defaultCupIngredients": { "type": "array" },
+        "variantOptionIngredients": { "type": "array" },
+        "employees": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "schemaVersion",
+        "boothName",
+        "cutoffHour",
+        "categories",
+        "menuItems",
+        "variantGroups",
+        "variantOptions",
+        "menuItemVariantGroups",
+        "updatedAt"
+      ]
+    },
+    "ConfigQris": {
+      "title": "ConfigQris",
+      "description": "Compressed static QRIS image base64 (<= 500 KB), mode, and optional EMV payload under users/{uid}/config/qris",
+      "type": "object",
+      "properties": {
+        "imageBase64": { "type": "string" },
+        "mimeType": { "type": "string" },
+        "sizeBytes": { "type": "integer" },
+        "qrisMode": { "type": "string", "enum": ["STATIS", "DINAMIS"] },
+        "qrisPayload": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["imageBase64", "mimeType", "sizeBytes", "updatedAt"]
+    },
+    "KasDayBackup": {
+      "title": "KasDayBackup",
+      "description": "Per-business-day Kas ledger entries and edit logs under users/{uid}/kas_days/{yyyy-MM-dd}(_pN)",
+      "type": "object",
+      "properties": {
+        "businessDate": { "type": "string", "description": "Business day key yyyy-MM-dd" },
+        "entries": { "type": "array", "description": "Kas entries recorded for this business day" },
+        "entryEdits": { "type": "array", "description": "Manual kas entry edit history records" },
+        "entryCount": { "type": "integer" },
+        "partIndex": { "type": "integer" },
+        "partCount": { "type": "integer" },
+        "appVersion": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessDate", "entries", "entryCount", "partIndex", "partCount", "appVersion", "updatedAt"]
+    },
+    "PayrollDayBackup": {
+      "title": "PayrollDayBackup",
+      "description": "Per-business-day payroll payouts and adjustments under users/{uid}/payroll_days/{yyyy-MM-dd}(_pN)",
+      "type": "object",
+      "properties": {
+        "businessDate": { "type": "string", "description": "Business day key yyyy-MM-dd" },
+        "payouts": { "type": "array", "description": "Payroll payouts recorded for this business day" },
+        "adjustments": { "type": "array", "description": "Bonus/deduction adjustments linked to payouts on this day" },
+        "payoutCount": { "type": "integer" },
+        "partIndex": { "type": "integer" },
+        "partCount": { "type": "integer" },
+        "appVersion": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessDate", "payouts", "payoutCount", "partIndex", "partCount", "appVersion", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "users/{uid}/days/{dayId}": {
+      "schema": { "$ref": "#/entities/DayBackup" },
+      "description": "Business day orders, order payments/edits, expenses, and daily close backup scoped strictly to owner uid"
+    },
+    "users/{uid}/stock_days/{docId}": {
+      "schema": { "$ref": "#/entities/StockDayBackup" },
+      "description": "Business day stock movements backup (with optional _pN chunks) scoped strictly to owner uid"
+    },
+    "users/{uid}/kas_days/{docId}": {
+      "schema": { "$ref": "#/entities/KasDayBackup" },
+      "description": "Business day Kas entries and edit history backup (with optional _pN chunks) scoped strictly to owner uid"
+    },
+    "users/{uid}/payroll_days/{docId}": {
+      "schema": { "$ref": "#/entities/PayrollDayBackup" },
+      "description": "Business day payroll payouts and adjustments backup (with optional _pN chunks) scoped strictly to owner uid"
+    },
+    "users/{uid}/config/main": {
+      "schema": { "$ref": "#/entities/ConfigMain" },
+      "description": "Menu catalog, variants, recipes, ingredients, employees, and booth settings scoped strictly to owner uid"
+    },
+    "users/{uid}/config/qris": {
+      "schema": { "$ref": "#/entities/ConfigQris" },
+      "description": "Optional compressed QRIS static image scoped strictly to owner uid"
+    }
+  }
+}

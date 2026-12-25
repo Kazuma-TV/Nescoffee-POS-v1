@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="24dp"
+            android:height="24dp"
+            android:viewportWidth="24"
+            android:viewportHeight="24">
+            <path
+                android:name="top_stroke"
+                android:pathData="M6,14 L12,8"
+                android:strokeColor="#FF000000"
+                android:strokeWidth="2"
+                android:strokeLineCap="round" />
+            <path
+                android:name="bottom_stroke"
+                android:pathData="M18,14 L12,8"
+                android:strokeColor="#FF000000"
+                android:strokeWidth="2"
+                android:strokeLineCap="round" />
+        </vector>
+    </aapt:attr>
+    <target android:name="top_stroke">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="260"
+                android:interpolator="@android:interpolator/fast_out_slow_in"
+                android:propertyName="pathData"
+                android:valueFrom="M6,14 L12,8"
+                android:valueTo="M6,6 L18,18"
+                android:valueType="pathType" />
+        </aapt:attr>
+    </target>
+    <target android:name="bottom_stroke">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="260"
+                android:interpolator="@android:interpolator/fast_out_slow_in"
+                android:propertyName="pathData"
+                android:valueFrom="M18,14 L12,8"
+                android:valueTo="M18,6 L6,18"
+                android:valueType="pathType" />
+        </aapt:attr>
+    </target>
+</animated-vector>

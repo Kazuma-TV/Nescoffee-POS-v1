@@ -1,0 +1,6 @@
+{
+  "name": "Nescaffee",
+  "description": "Aplikasi kasir POS offline untuk kedai kopi keliling satu orang dengan pencatatan cepat, varian, laporan harian, dan backup Google Drive.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
